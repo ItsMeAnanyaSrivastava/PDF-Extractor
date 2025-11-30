@@ -1,0 +1,12 @@
+{
+  "name": "Optimize Performance",
+  "description": "Manual hook to analyze and optimize app performance",
+  "trigger": {
+    "type": "manual"
+  },
+  "action": {
+    "type": "sendMessage",
+    "message": "Analyze the app.js file for performance optimizations: 1) Check for unnecessary DOM manipulations, 2) Verify efficient PDF processing, 3) Look for memory leaks, 4) Suggest improvements for large file handling. Provide specific optimization recommendations."
+  },
+  "enabled": true
+}

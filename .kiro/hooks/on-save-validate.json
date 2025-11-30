@@ -1,0 +1,13 @@
+{
+  "name": "Validate on Save",
+  "description": "Automatically check for errors when saving JavaScript or CSS files",
+  "trigger": {
+    "type": "onFileSave",
+    "filePattern": "**/*.{js,css,html}"
+  },
+  "action": {
+    "type": "sendMessage",
+    "message": "Check the file I just saved for any syntax errors, accessibility issues, or violations of our project standards. If you find issues, suggest fixes."
+  },
+  "enabled": true
+}

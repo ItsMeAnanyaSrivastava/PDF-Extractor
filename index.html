@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Page Extractor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>PDF Page Extractor</h1>
+                <p class="subtitle">Extract specific pages from your PDF instantly.</p>
+            </header>
+
+            <div class="upload-section">
+                <div class="upload-box" id="uploadBox">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="upload-text">Drag & drop your PDF here</p>
+                    <p class="upload-subtext">or click to browse</p>
+                    <p class="upload-limit">Max file size: 30MB</p>
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                </div>
+
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-details">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                        <div>
+                            <p class="file-name" id="fileName"></p>
+                            <p class="page-count" id="pageCount"></p>
+                        </div>
+                    </div>
+                    <button class="remove-btn" id="removeBtn" aria-label="Remove file">×</button>
+                </div>
+            </div>
+
+            <div class="input-section" id="inputSection" style="display: none;">
+                <label for="pageRange">Enter page ranges (ex: 1-3,5,8-10)</label>
+                <input 
+                    type="text" 
+                    id="pageRange" 
+                    placeholder="e.g., 1-3, 5, 8-10"
+                    aria-describedby="rangeError"
+                >
+                <p class="error-message" id="rangeError"></p>
+            </div>
+
+            <button class="extract-btn" id="extractBtn" disabled>
+                Extract Pages
+            </button>
+
+            <div class="processing" id="processing" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing your PDF...</p>
+                <div class="progress-bar" id="progressBar" style="display: none;">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <button class="reset-btn" id="resetBtn" style="display: none;">
+                Extract Another → Reset
+            </button>
+        </div>
+
+        <footer>
+            Made with ❤️ for Kiro Heroes Challenge.
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

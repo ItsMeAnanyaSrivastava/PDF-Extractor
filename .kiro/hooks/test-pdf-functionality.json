@@ -1,0 +1,12 @@
+{
+  "name": "Test PDF Functionality",
+  "description": "Manual hook to test PDF extraction with various scenarios",
+  "trigger": {
+    "type": "manual"
+  },
+  "action": {
+    "type": "sendMessage",
+    "message": "Run through the PDF extraction testing checklist: 1) Verify page range parsing (test cases: '1-3,5', '5,3-4,2-3', invalid inputs), 2) Check error handling for files >30MB, 3) Verify accessibility with keyboard navigation, 4) Test mobile responsiveness. Report any issues found."
+  },
+  "enabled": true
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Accessibility Audit",
+  "description": "Manual hook to perform comprehensive accessibility check",
+  "trigger": {
+    "type": "manual"
+  },
+  "action": {
+    "type": "sendMessage",
+    "message": "Perform a comprehensive accessibility audit: 1) Check all ARIA labels are present and correct, 2) Verify keyboard navigation works for all interactive elements, 3) Check color contrast ratios meet WCAG AA standards, 4) Ensure error messages are descriptive and announced to screen readers, 5) Verify focus indicators are visible. List any issues with specific fixes."
+  },
+  "enabled": true
+}
